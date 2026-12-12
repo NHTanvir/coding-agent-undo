@@ -4,7 +4,7 @@ import argparse
 import sys
 import time
 
-from . import __version__
+from . import __version__, hooks
 from .gitio import GitError, Repo
 from .restore import apply, conflicts, find, make_plan, previous
 from .snapshot import Snapshot, history, save, write_tree
@@ -55,7 +55,19 @@ def main(argv: list[str] | None = None) -> int:
     restore.add_argument("id")
     for sub in (undo, restore):
         sub.add_argument("--yes", action="store_true", help="do it, instead of only showing the plan")
+    setup = commands.add_parser("setup", help="print the hook settings for an agent")
+    hook = commands.add_parser("hook", help="called by the agent before each turn")
+    for sub in (setup, hook):
+        sub.add_argument("agent", choices=hooks.AGENTS)
     args = parser.parse_args(argv)
+    if args.command == "hook":
+        hooks.run(args.agent, sys.stdin.read())
+        return 0
+    if args.command == "setup":
+        text, place = hooks.config(args.agent)
+        print(f"add this to {place}:", file=sys.stderr)
+        print(text)
+        return 0
     try:
         repo = Repo()
         if args.command == "snap":
