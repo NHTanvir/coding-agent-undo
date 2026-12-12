@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "coding-agent-undo"
+version = "0.1.0"
+description = "coding-agent-undo is a Python CLI that undoes Codex, Claude Code and Gemini CLI changes, untracked files included"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["codex", "claude-code", "gemini-cli", "undo", "checkpoint", "git", "coding-agent"]
+
+[project.scripts]
+coding-agent-undo = "coding_agent_undo.cli:main"
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/coding-agent-undo"
